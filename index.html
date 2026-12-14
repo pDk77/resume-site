@@ -22,8 +22,8 @@
    ================================================================== */
 const RESUME = {
   name:     "Gus Luna",
-  title:    "Security Manager — Vulnerability Management & Offensive Security",
-  location: "Florida, USA",            // TODO: city if you want it
+  title:    "Security Manager — Vulnerability Management",
+  location: "South Florida, USA",            // TODO: city if you want it
   email:    "you@example.com",         // TODO
   links: {
     linkedin: "https://www.linkedin.com/in/gluna1",
@@ -31,60 +31,83 @@ const RESUME = {
   },
 
   summary:
-    "Security manager running vulnerability management end to end for a global " +
-    "environment — scanning, cloud posture, application security, and continuous " +
-    "threat exposure management — with a three-person team and a lot of automation. " +
-    "I build the scoring models, the dashboards, and the remediation campaigns that " +
-    "turn scanner noise into work that actually gets fixed, and I run the offensive " +
-    "side (pen test, red team, purple team) that proves whether it worked.",
+    "I run vulnerability management end to end for a multi-property gaming and " +
+    "hospitality environment — scanning, cloud posture, DevSecOps, penetration test " +
+    "intake, and a vulnerability disclosure program — with a two-person team and a lot " +
+    "of automation. I build the scoring models, the dashboards, and the remediation " +
+    "campaigns that turn findings from every source into one prioritized queue that " +
+    "actually gets worked.",
 
   experience: [
     {
       role: "Security Manager, Vulnerability Management",
-      org:  "TODO — Company",
-      when: "TODO 20XX — Present",
-      where:"Remote / Florida",
+      org:  "TODO — Seminole Hard Rock Support Services",
+      when: "TODO 2024 — Present",
+      where:"South Florida",
       bullets: [
-        "Own the full exposure management program: infrastructure scanning, cloud security posture (Wiz), application security (SAST, SCA, DAST, secrets), and CTEM across [X] assets.",
-        "Lead a three-person team — hiring, performance goals, and OKRs — scoping objectives to outcomes the team controls rather than ticket volume.",
-        "Built a weighted risk-scoring model over raw scanner exports that ranks findings by exploitability, exposure, and asset criticality, replacing straight CVSS sorting and cutting the top-priority queue by [X]%.",
-        "Run targeted remediation campaigns with system owners instead of blanket ticket dumps, reducing mean time to remediate critical findings from [X] to [X] days.",
-        "Stood up executive and operational dashboards so leadership can see exposure trend, SLA compliance, and coverage gaps without asking for a report.",
-        "Serve as the vulnerability management evidence owner for audits (TODO: SOC 2 / PCI / ISO 27001 — pick the real ones)."
+        "Own the full exposure management program: infrastructure scanning, cloud security posture, application security (SAST, SCA, DAST, secrets), and CTEM across thousands of assets.",
+        "Lead a two-person team — hiring, performance goals, and OKRs — scoping objectives to outcomes the team controls rather than ticket volume.",
+        "Run the single intake path for every finding source — internal penetration tests, AI-driven external penetration testing, and scanner output — validating and merging them into one prioritized remediation queue instead of parallel spreadsheets.",
+        "Own the vulnerability disclosure program end to end: researcher intake, triage, communication, and remediation tracking through to fix.",
+        "Built a weighted risk-scoring model over raw scanner exports that ranks findings by exploitability, exposure, and asset criticality, replacing straight CVSS sorting and modernizing our program.",
+        "Run targeted remediation campaigns with system owners instead of blanket ticket dumps, reducing mean time to remediate critical findings.",
+        "Own the DevSecOps side of the program — security gates in CI/CD and a central artifact repository with policies that define which open-source components and images teams are allowed to pull, moving dependency decisions to build time instead of post-release triage.",
+        "Partner with the offensive security team on breach and attack simulation and continuous automated red teaming, converting simulated attack paths into control gaps and tracked remediation work.",
+        "Stood up vulnerability dashboards for remediation teams across the business and for auditors, so each audience sees its own open findings, SLA status, and coverage gaps without asking for a report.",
+        "Serve as the vulnerability management evidence owner for SOC 2 audits in a regulated gaming environment."
       ],
-      stack: "Rapid7 InsightVM · Wiz · SAST/SCA/DAST · secrets scanning · CTEM · Python · Power BI/Tableau"
+      focus: "Exposure management · DevSecOps · vulnerability disclosure · penetration test intake · software supply chain · risk prioritization · team leadership"
     },
-    {
-      role: "TODO — Previous Title",
-      org:  "TODO — Company",
-      when: "TODO 20XX — 20XX",
-      where:"TODO",
+      role: "Vulnerability Management Analyst",
+      org:  "UKG",
+      when: "2022 — 2023",
+      where:"Weston Florida",
       bullets: [
-        "TODO — what you owned, at what scale.",
-        "TODO — one thing you built or automated.",
-        "TODO — one measurable result."
+        "Supported senior analysts across every front of the program rather than one lane — application security, penetration testing, bug bounty, and infrastructure security.",
+        "Ran SAST and SCA scans and triaged results directly with development teams, tracking open-source and third-party component risk through to a fix or an accepted exception.",
+        "Processed findings from external penetration tests and the bug bounty program — reproduced and validated submissions, removed duplicates and false positives, routed real issues to owners, and tracked them to closure.",
+        "Ran authenticated infrastructure scans across servers and endpoints, validated scan coverage and credential health, and escalated critical exposures to the owning teams."
       ],
-      stack: "TODO — tools"
+      focus: "Application security · penetration test and bug bounty intake · infrastructure scanning · finding validation"
+
+      {
+      role: "Systems Administrator",
+      org:  "Ultimate Software",            // TODO: confirm — UKG if this was 2020 or later
+      when: "2019 — 2022",
+      where:"Weston Florida",
+      bullets: [
+        "Administered the VDI infrastructure serving internal and external development teams, and supported the architect who stood up the environment through design and rollout.",
+        "Built and maintained golden images for multiple teams, each carrying its own development toolchain.",
+        "Automated virtual machine provisioning with post-install scripts that delivered every team's required tooling on first boot, replacing hand-built machines.",
+        "Built ServiceNow workflows that automated onboarding and offboarding across teams, so access and VDI resources were granted and revoked on a consistent path instead of ad hoc requests."
+      ],
+      focus: "VDI infrastructure · golden image management · provisioning automation · ServiceNow workflow automation · developer support"
     }
+    
   ],
 
   /* Rendered as an nmap-style service table. STATE is your real depth. */
   skills: [
-    ["vulnerability-mgmt",  "expert",  "Rapid7 InsightVM, scan architecture, coverage validation, risk scoring, SLA design"],
-    ["cloud-posture",       "expert",  "Wiz (CSPM), misconfiguration triage, cloud asset inventory, container findings"],
+    ["vulnerability-mgmt",  "expert",  "Scan architecture, authenticated coverage validation, risk scoring, SLA design"],
+    ["cloud-posture",       "expert",  "CSPM, misconfiguration triage, cloud asset inventory, container findings"],
     ["appsec",              "strong",  "SAST, SCA, DAST, secrets detection, CI/CD pipeline gating, developer triage"],
+    ["devsecops",           "strong",  "Build-time security gates, developer enablement, shift-left triage"],
+    ["supply-chain",        "strong",  "Artifact repository governance, approved component and image policy, dependency gating"],
+    ["vuln-disclosure",     "owner",   "VDP intake, researcher communication, triage, remediation tracking"],
+    ["pentest-ops",         "strong",  "Internal and AI-driven external pentest intake, validation, remediation tracking"],
     ["ctem",                "strong",  "Attack surface discovery, exposure validation, prioritization pipelines"],
+    ["adversary-simulation","partner", "BAS and CART alongside offensive security, control gap closure, purple team exercises"],
     ["ai-security-posture", "building","AI/LLM asset inventory, model and data exposure review"],
-    ["offensive-security",  "growing", "Internal pen testing, red team coordination, purple team exercises, AD attack paths"],
     ["threat-intel",        "strong",  "Exploit-in-the-wild enrichment, KEV/EPSS integration, vendor advisories"],
-    ["automation",          "strong",  "Python, REST APIs, scanner data pipelines, report generation"],
-    ["reporting",           "expert",  "Executive dashboards, audit evidence, metrics and KRI design"],
-    ["leadership",          "strong",  "Team management, OKRs, performance coaching, cross-team remediation"]
+    ["automation",          "strong",  "Python, REST APIs, scan data pipelines, report generation"],
+    ["reporting",           "expert",  "Team and auditor dashboards, SOC 2 evidence, metrics and KRI design"],
+    ["leadership",          "strong",  "Team management, OKRs, performance coaching, cross-team remediation"],
+    ["compliance",          "strong",  "SOC 2 evidence ownership, control narratives, auditor walkthroughs"]
   ],
 
   certs: [
     { name:"TODO — e.g. CISSP",  issuer:"TODO", status:"active" },
-    { name:"PJPT",               issuer:"TCM Security — Practical Junior Penetration Tester", status:"in progress" }
+    { name:"CISSP", issuer:"ISC2", status:"Active" }
   ],
 
   projects: [
