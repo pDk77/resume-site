@@ -1,0 +1,233 @@
+/* styles.css — stylesheet for resume.html. Keep both files in the same folder. */
+
+/* ============================================================
+   THEME TOKENS
+   Three real terminal color schemes. Default is "midnight".
+   Switch with the `theme` command or the status bar.
+   ============================================================ */
+:root{
+  --bg:#0A0E12;
+  --panel:#0D1319;
+  --rule:#1B242E;
+  --fg:#B9C6D2;
+  --dim:#63758A;
+  --accent:#FFB454;   /* prompt, section commands */
+  --link:#5CC8E8;     /* paths, urls */
+  --ok:#7BD88F;       /* status: active/open */
+  --warn:#FF9E64;     /* status: in progress */
+  --crit:#FF6E6E;     /* severity: critical */
+  --mag:#C792EA;
+
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono",
+          "Cascadia Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --measure: 84ch;
+  --pad: clamp(16px, 4vw, 40px);
+}
+html[data-theme="amber"]{
+  --bg:#0F0B06; --panel:#140E07; --rule:#2A1E0E;
+  --fg:#E8C48A; --dim:#8A6A3A; --accent:#FFC862; --link:#FFD79A;
+  --ok:#D8B25E; --warn:#FFA94D; --crit:#FF7A5C; --mag:#E0B36B;
+}
+html[data-theme="phosphor"]{
+  --bg:#050B06; --panel:#08120A; --rule:#12281A;
+  --fg:#9FE6AE; --dim:#4E8560; --accent:#B9FFC9; --link:#7FE0C0;
+  --ok:#8CFF9E; --warn:#E8E08A; --crit:#FF8A7A; --mag:#8CE0C8;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--mono);
+  font-size:15px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  padding:0 var(--pad) 96px;
+  overflow-x:hidden;
+}
+@media (max-width:600px){ body{font-size:13.5px; line-height:1.6} }
+
+/* CRT overlay — off by default, toggled with `crt` */
+#crt{
+  position:fixed; inset:0; pointer-events:none; z-index:60; display:none;
+}
+html[data-crt="on"] #crt{display:block}
+#crt::before{
+  content:""; position:absolute; inset:0;
+  background:repeating-linear-gradient(
+    to bottom, rgba(0,0,0,.22) 0 1px, transparent 1px 3px);
+  opacity:.55;
+}
+#crt::after{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(ellipse at center,
+    transparent 55%, rgba(0,0,0,.45) 100%);
+}
+
+/* ---------- layout ---------- */
+main{max-width:var(--measure); margin:0 auto; padding-top:28px}
+
+a{color:var(--link); text-decoration:none; border-bottom:1px solid transparent}
+a:hover{border-bottom-color:var(--link)}
+a:focus-visible, button:focus-visible, input:focus-visible{
+  outline:2px solid var(--accent); outline-offset:2px;
+}
+
+/* ---------- section = a command and its output ---------- */
+.block{margin:0 0 46px; scroll-margin-top:20px}
+.cmd{
+  display:flex; gap:.55ch; align-items:baseline; flex-wrap:wrap;
+  margin:0 0 14px; font-size:1em; font-weight:400;
+  border-bottom:1px dashed var(--rule); padding-bottom:10px;
+}
+.cmd .ps1{color:var(--accent); white-space:nowrap}
+.cmd .line{color:var(--fg)}
+.cmd .arg{color:var(--link)}
+.cmd .flag{color:var(--mag)}
+.out{padding-left:0}
+
+/* ---------- header ---------- */
+.hero{padding-top:8px; margin-bottom:44px}
+.name{
+  font-size:clamp(30px,7.5vw,54px);
+  line-height:1.05; letter-spacing:-.02em;
+  margin:6px 0 4px; font-weight:700; color:var(--fg);
+}
+.role{color:var(--accent); font-size:clamp(15px,3.4vw,19px); margin:0 0 18px}
+.meta{color:var(--dim); display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.92em}
+.meta span::before{content:"› "; color:var(--rule)}
+.hero-links{margin-top:16px; display:flex; flex-wrap:wrap; gap:10px}
+.hero-links a{
+  border:1px solid var(--rule); padding:5px 12px; color:var(--fg);
+  background:var(--panel);
+}
+.hero-links a:hover{border-color:var(--accent); color:var(--accent)}
+.cursor{
+  display:inline-block; width:.6ch; height:1.05em; background:var(--accent);
+  transform:translateY(.16em); animation:blink 1.05s steps(1) infinite;
+}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- experience ---------- */
+.job{border-left:2px solid var(--rule); padding:0 0 4px 18px; margin-bottom:30px}
+.job:hover{border-left-color:var(--accent)}
+.job-head{display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px}
+.job-role{color:var(--fg); font-weight:700}
+.job-org{color:var(--link)}
+.job-when{color:var(--dim); font-size:.9em; white-space:nowrap}
+.job ul{margin:10px 0 0; padding:0; list-style:none}
+.job li{padding-left:2.2ch; text-indent:-2.2ch; margin-bottom:7px}
+.job li::before{content:"- "; color:var(--accent)}
+.stack{margin-top:10px; color:var(--dim); font-size:.86em; word-break:break-word}
+.stack b{color:var(--dim); font-weight:400}
+
+/* ---------- table (skills) ---------- */
+.tbl{width:100%; border-collapse:collapse; font-size:.94em}
+.tbl th{
+  text-align:left; color:var(--dim); font-weight:400; text-transform:uppercase;
+  letter-spacing:.14em; font-size:.76em; padding:0 14px 8px 0;
+  border-bottom:1px solid var(--rule);
+}
+.tbl td{padding:9px 14px 9px 0; vertical-align:top; border-bottom:1px solid var(--rule)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{color:var(--fg); white-space:nowrap}
+.tbl td:nth-child(2){color:var(--ok); white-space:nowrap}
+.tbl td:last-child{color:var(--dim)}
+@media (max-width:640px){
+  .tbl, .tbl tbody, .tbl tr, .tbl td{display:block; width:100%}
+  .tbl thead{display:none}
+  .tbl tr{border-bottom:1px solid var(--rule); padding:10px 0}
+  .tbl td{border:0; padding:1px 0}
+  .tbl td:nth-child(2){font-size:.8em; letter-spacing:.1em}
+}
+
+/* ---------- certs / projects ---------- */
+.row{
+  display:flex; gap:12px; align-items:baseline; flex-wrap:wrap;
+  padding:9px 0; border-bottom:1px solid var(--rule);
+}
+.row:last-child{border-bottom:0}
+.badge{
+  font-size:.72em; letter-spacing:.14em; text-transform:uppercase;
+  border:1px solid currentColor; padding:1px 7px; white-space:nowrap;
+}
+.b-ok{color:var(--ok)} .b-wip{color:var(--warn)} .b-dim{color:var(--dim)}
+.row .t{color:var(--fg); font-weight:700}
+.row .s{color:var(--dim); flex:1 1 200px; font-size:.92em}
+
+.proj{margin-bottom:22px}
+.proj .t{color:var(--fg); font-weight:700}
+.proj .d{margin:4px 0 6px}
+.proj .tags{color:var(--dim); font-size:.86em}
+
+/* ---------- interactive prompt ---------- */
+#term{border-top:1px dashed var(--rule); padding-top:18px; margin-top:8px}
+#log{margin:0 0 10px; white-space:pre-wrap; word-break:break-word}
+#log .echo{color:var(--dim)}
+#log .err{color:var(--crit)}
+.inputline{display:flex; align-items:center; gap:.6ch}
+.inputline .ps1{color:var(--accent); white-space:nowrap}
+#cmdin{
+  flex:1; background:transparent; border:0; color:var(--fg);
+  font:inherit; padding:6px 0; caret-color:var(--accent); min-width:0;
+}
+.hint{color:var(--dim); font-size:.85em; margin-top:10px}
+kbd{
+  border:1px solid var(--rule); padding:0 5px; color:var(--fg);
+  font-family:inherit; font-size:.9em;
+}
+
+/* ---------- status bar (tmux-style) ---------- */
+#status{
+  position:fixed; left:0; right:0; bottom:0; z-index:50;
+  display:flex; align-items:stretch; background:var(--panel);
+  border-top:1px solid var(--rule); font-size:12px; height:30px;
+  overflow-x:auto; scrollbar-width:none;
+}
+#status::-webkit-scrollbar{display:none}
+#status .seg{
+  display:flex; align-items:center; padding:0 12px; white-space:nowrap;
+  color:var(--dim); background:transparent; border:0; font:inherit;
+  cursor:pointer; border-right:1px solid var(--rule);
+}
+#status .seg:hover{color:var(--fg)}
+#status .seg.on{color:var(--accent)}
+#status .host{
+  background:var(--accent); color:var(--bg); font-weight:700; cursor:default;
+}
+#status .spacer{flex:1; border:0; cursor:default}
+#status .right{border-right:0; border-left:1px solid var(--rule)}
+@media (max-width:600px){ #status .host{display:none} }
+
+/* ---------- motion ---------- */
+.reveal{opacity:0; transform:translateY(6px)}
+.reveal.in{opacity:1; transform:none; transition:opacity .45s ease, transform .45s ease}
+@media (prefers-reduced-motion:reduce){
+  .reveal,.reveal.in{opacity:1; transform:none; transition:none}
+  .cursor{animation:none}
+}
+
+/* ---------- print: clean recruiter-friendly resume ---------- */
+@media print{
+  @page{margin:14mm}
+  html[data-theme]{--bg:#fff}
+  body{background:#fff; color:#111; font-size:10.5pt; padding:0; line-height:1.45}
+  #status,#term,#crt,.hero-links,.hint,.cursor{display:none !important}
+  main{max-width:none}
+  .cmd{border-bottom:1px solid #ccc; color:#555; font-size:9pt;
+       text-transform:uppercase; letter-spacing:.1em}
+  .cmd .ps1{display:none}
+  .cmd .line,.cmd .arg,.cmd .flag{color:#555}
+  .name{color:#000; font-size:22pt}
+  .role{color:#333}
+  .meta,.dim,.stack,.row .s,.proj .tags{color:#555}
+  .job{border-left:1px solid #ccc; page-break-inside:avoid}
+  .job-org{color:#000}
+  .job li::before{color:#000}
+  .tbl td:nth-child(2){color:#000}
+  a{color:#000; border:0}
+  a[href^="http"]::after{content:" (" attr(href) ")"; font-size:8pt; color:#666}
+  .block{margin-bottom:20px; page-break-inside:avoid}
+  .reveal{opacity:1 !important; transform:none !important}
+}
